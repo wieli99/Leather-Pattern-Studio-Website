@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leather Pattern Studio: pattern design for leatherwork</title>
+  <meta name="description" content="Free, open-source pattern design for leatherwork. Draw to exact dimensions, place stitch holes that match your irons, and print at actual size. Runs in your browser or as a desktop app, offline.">
+  <meta property="og:title" content="Leather Pattern Studio">
+  <meta property="og:description" content="Pattern design made for leatherwork, from first outline to a paper pattern printed at actual size.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/workspace.png">
+  <meta name="theme-color" content="#171b20">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-256.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="downloads.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="images/icon.svg" alt="" width="32" height="32">
+      <span>Leather Pattern Studio</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="https://leather.wieli.at/manual/">Manual</a>
+      <a href="https://github.com/wieli99/Leather-Pattern-Studio">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="images/icon.svg" alt="" width="96" height="96">
+      <h1>Pattern design made for leatherwork</h1>
+      <p class="lead">From first outline to a paper pattern printed at actual size. Draw to exact dimensions, place stitch holes where your irons will punch them, and print a pattern that matches your ruler.</p>
+      <div class="actions">
+        <a class="button primary" href="https://leather.wieli.at">Open in your browser</a>
+        <a class="button" href="#download">Get the desktop app</a>
+      </div>
+      <p class="note">Free and open source. No account, no uploads, works offline.</p>
+      <img class="screenshot" src="images/workspace.png" width="1280" height="800" alt="A rounded pattern piece selected in the editor, with exact width and height controls">
+    </section>
+
+    <section id="features" class="features">
+      <article class="feature">
+        <div>
+          <h2>Draw it once, draw it right</h2>
+          <p>Type in the dimensions you want and the shape follows. Every field takes formulas. Define a variable such as a strap width or a card slot depth, and every piece that uses it updates when you change it.</p>
+          <p>Rounded and chamfered corners, offsets, joins, cutouts, mirroring, arrays and alignment are built in. Snapping and guidelines keep pieces lined up.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div>
+          <h2>Stitching that keeps up with your edits</h2>
+          <p>Choose French, Japanese, round or flat holes and set the spacing and edge distance to match your irons. When you reshape a piece, its stitching follows the new outline.</p>
+          <p>Link mating pieces, such as a gusset and its panel, and the editor tells you as soon as their hole counts drift apart.</p>
+        </div>
+        <img src="images/stitch-lines.png" width="1280" height="800" loading="lazy" alt="Stitch-line settings and hole placement on a rounded rectangle">
+      </article>
+
+      <article class="feature">
+        <div>
+          <h2>Bring what you already have</h2>
+          <p>Open an existing SVG pattern as editable outlines, with its stitch lines detected automatically. Got a photo or scan of an old pattern instead? Mark two points a known distance apart and trace over it at true scale.</p>
+        </div>
+        <img src="images/image-calibration.png" width="1280" height="800" loading="lazy" alt="Calibrating an imported photo by marking a known distance">
+      </article>
+
+      <article class="feature">
+        <div>
+          <h2>Print and cut</h2>
+          <p>Lay out pieces on print tabs as linked copies that update with your pattern. Big pieces split across sheets with assembly marks, and a size guide confirms the scale.</p>
+          <p>Export to PDF, SVG or PNG for printing, or to DXF for laser and plotter cutting.</p>
+        </div>
+        <img src="images/print-layout.png" width="1280" height="800" loading="lazy" alt="Print layout with linked pattern pieces, dimensions, labels and size guides">
+      </article>
+    </section>
+
+    <section class="pillars" aria-label="Principles">
+      <div>
+        <h3>Your files stay yours</h3>
+        <p>Projects are saved as <code>.leather</code> files on your own computer. Nothing is uploaded.</p>
+      </div>
+      <div>
+        <h3>Works offline</h3>
+        <p>After the first visit, the web app and its manual keep working without a connection.</p>
+      </div>
+      <div>
+        <h3>Free and open source</h3>
+        <p>Licensed under the GPL-3.0. Read the code, report bugs and suggest ideas on GitHub.</p>
+      </div>
+    </section>
+
+    <section id="download" class="download">
+      <h2>Download</h2>
+      <p>The desktop app works like the web version, opens <code>.leather</code> files directly and tells you when a new version is out. It is available for x64 and ARM64.</p>
+      <p class="release-version" data-release-version hidden></p>
+      <div class="platforms">
+        <div class="platform" data-platform="linux">
+          <h3>Linux</h3>
+          <a class="button" data-asset="x86_64.flatpak" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Flatpak (x86_64)</a>
+          <a class="button" data-asset="aarch64.flatpak" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Flatpak (ARM64)</a>
+          <p class="hint">Install with <code>flatpak install --user ./Leather-Pattern-Studio-x86_64.flatpak</code></p>
+        </div>
+        <div class="platform" data-platform="windows">
+          <h3>Windows</h3>
+          <a class="button" data-asset="_x64-setup.exe" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Installer (x64)</a>
+          <a class="button" data-asset="_arm64-setup.exe" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Installer (ARM64)</a>
+          <p class="hint">The installer is unsigned, so Windows may show a publisher warning.</p>
+        </div>
+        <div class="platform" data-platform="mac">
+          <h3>macOS</h3>
+          <a class="button" data-asset="_aarch64.dmg" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Apple silicon</a>
+          <a class="button" data-asset="_x64.dmg" href="https://github.com/wieli99/Leather-Pattern-Studio/releases">Intel</a>
+          <p class="hint">Not notarized: you may need to allow it under Privacy &amp; Security.</p>
+        </div>
+      </div>
+      <p class="note">All versions, checksums and release notes are on <a href="https://github.com/wieli99/Leather-Pattern-Studio/releases">GitHub Releases</a>.</p>
+    </section>
+
+    <section class="get-started">
+      <h2>Your first pattern in a few minutes</h2>
+      <p>Go from a blank canvas to a rounded, stitched piece ready to print. The manual is one click away on the <strong>?</strong> button, offline included.</p>
+      <div class="actions">
+        <a class="button primary" href="https://leather.wieli.at">Open the app</a>
+        <a class="button" href="https://leather.wieli.at/manual/#getting-started">Read the guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Leather Pattern Studio is free software under the GPL-3.0.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/wieli99/Leather-Pattern-Studio">Source code</a>
+      <a href="https://github.com/wieli99/Leather-Pattern-Studio/discussions">Discussions</a>
+      <a href="https://github.com/wieli99/Leather-Pattern-Studio/issues">Report a bug</a>
+    </nav>
+  </footer>
+</body>
+</html>
