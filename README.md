@@ -9,7 +9,8 @@ Plain HTML and CSS, no build step and no backend.
 | `index.html` | The page |
 | `style.css` | Styles, following the editor's dark and light themes |
 | `downloads.js` | Points download buttons at the latest stable GitHub release's files. Without it, buttons link to the releases page. |
-| `images/` | Icon and screenshots copied from the main repository's `public/manual/images/` |
+| `images/` | Icon and screenshots |
+| `tools/screenshots/` | Example projects and the script that captures the screenshots |
 | `_headers` | Security and cache headers for Cloudflare Pages |
 
 ## Preview locally
@@ -29,7 +30,13 @@ Cloudflare Pages deploys `main` straight from this repository: no build command,
 ## Updating
 
 - **New release:** nothing to do. `downloads.js` reads the latest stable release from the GitHub API. Prereleases are skipped, so until a stable version is out the buttons link to the releases page.
-- **Screenshots:** copy updated images from the main repository's `public/manual/images/` when the UI changes noticeably.
+- **Screenshots:** regenerate them when the UI changes noticeably. Start the editor (`tools/dev/run.sh dev` in the main repository), then run:
+
+  ```bash
+  NODE_PATH=<main repository checkout>/node_modules node tools/screenshots/capture.cjs http://127.0.0.1:5174/
+  ```
+
+  It uses Playwright from the main repository's dependencies. Set `CHROMIUM` to a browser executable if Playwright's own browser isn't installed, and `ONLY=hero-card-holder,...` to capture a subset. The example projects (card holder, snap pouch, knife sheath, watch strap) are defined in `tools/screenshots/projects.cjs`.
 - **Release asset names:** buttons match files by suffix (`_x64-setup.exe`, `x86_64.flatpak`, ...). Update the `data-asset` attributes if the desktop packaging changes its naming.
 
 ## License
