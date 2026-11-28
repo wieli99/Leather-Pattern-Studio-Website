@@ -1,8 +1,10 @@
-// Point download buttons at the latest stable release's files.
+// Point download buttons straight at the installer files of the newest release,
+// so visitors download without going through GitHub's release page.
+// Stable releases win; until one exists, the newest prerelease is used.
 // Without JavaScript, or if GitHub can't be reached, the buttons keep
 // linking to the releases page.
 (() => {
-  const api = "https://api.github.com/repos/wieli99/Leather-Pattern-Studio/releases/latest";
+  const api = "https://api.github.com/repos/wieli99/Leather-Pattern-Studio/releases?per_page=20";
 
   const platform = (() => {
     const ua = navigator.userAgent;
@@ -17,15 +19,20 @@
 
   fetch(api, { headers: { Accept: "application/vnd.github+json" } })
     .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-    .then((release) => {
-      const assets = release.assets ?? [];
+    .then((releases) => {
+      const published = releases.filter((r) => !r.draft && r.assets?.length);
+      const release = published.find((r) => !r.prerelease) ?? published[0];
+      if (!release) return;
       for (const link of document.querySelectorAll("[data-asset]")) {
-        const asset = assets.find((a) => a.name.endsWith(link.dataset.asset));
+        const asset = release.assets.find((a) => a.name.endsWith(link.dataset.asset));
         if (asset) link.href = asset.browser_download_url;
       }
       const version = document.querySelector("[data-release-version]");
       if (version && release.tag_name) {
-        version.textContent = `Latest version: ${release.tag_name.replace(/^v/, "")}`;
+        const number = release.tag_name.replace(/^v/, "");
+        version.textContent = release.prerelease
+          ? `Latest version: ${number} (pre-release)`
+          : `Latest version: ${number}`;
         version.hidden = false;
       }
     })

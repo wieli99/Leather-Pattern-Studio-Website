@@ -8,7 +8,7 @@ Plain HTML and CSS, no build step and no backend.
 | --- | --- |
 | `index.html` | The page |
 | `style.css` | Styles, following the editor's dark and light themes |
-| `downloads.js` | Points download buttons at the latest stable GitHub release's files. Without it, buttons link to the releases page. |
+| `downloads.js` | Points download buttons directly at the installer files of the newest GitHub release, so they download without visiting GitHub. Without it, buttons link to the releases page. |
 | `images/` | Icon and screenshots |
 | `tools/screenshots/` | Example projects and the script that captures the screenshots |
 | `_headers` | Security and cache headers for Cloudflare Pages |
@@ -29,7 +29,7 @@ Cloudflare Pages deploys `main` straight from this repository: no build command,
 
 ## Updating
 
-- **New release:** nothing to do. `downloads.js` reads the latest stable release from the GitHub API. Prereleases are skipped, so until a stable version is out the buttons link to the releases page.
+- **New release:** recapture the screenshots (below) and review the text. The download buttons need no change: `downloads.js` asks the GitHub API for the newest published stable release, or the newest pre-release while no stable one exists, and links each button to its file. Drafts are ignored.
 - **Screenshots:** regenerate them when the UI changes noticeably. Start the editor (`tools/dev/run.sh dev` in the main repository), then run:
 
   ```bash
