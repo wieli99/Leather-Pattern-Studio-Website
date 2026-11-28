@@ -282,14 +282,19 @@ function watchStrap() {
   const shortStrap = compound("short", "Buckle strap", [roundedPolygon([[0, 0], [lug, 0], [18, 80, 2], [2, 80, 2]])]);
   shortStrap.contours[0] = shortStrap.contours[0].map((c) => c.map((p) => P(p.x + 30, p.y)));
   shortStrap.points = bbox(shortStrap.contours);
+  // The buckle strap tapers from 20 mm at y = 0 to 16 mm at y = 80, starting at x = 30.
+  const buckleLeft = (y) => 30 + (2 * y) / 80;
+  const buckleRight = (y) => 50 - (2 * y) / 80;
   const holes = [0, 1, 2, 3, 4, 5, 6].map((i) => circle(`hole-${i}`, "Adjustment hole", 10, 68 + i * 7, 1, { fillMode: "cutout" }));
   const shapes = [
     longStrap, shortStrap, ...holes,
     rect("slot", "Tongue slot", 30 + 8.75, 58, 30 + 11.25, 68, { cornerRadii: [1.25, 1.25, 1.25, 1.25], fillMode: "cutout" }),
-    line("fold", "Buckle fold", P(30, 63), P(50, 63), { strokeStyle: "dashed" }),
+    line("fold", "Buckle fold", P(buckleLeft(63), 63), P(buckleRight(63), 63), { strokeStyle: "dashed" }),
     rect("keeper-1", "Fixed keeper", 60, 0, 66, 46, { cornerRadii: [1, 1, 1, 1] }),
     rect("keeper-2", "Floating keeper", 72, 0, 78, 46, { cornerRadii: [1, 1, 1, 1] }),
-    rect("skive", "Skive under buckle", 30, 50, 50, 76, { fillMode: "skiving" }),
+    compound("skive", "Skive under buckle", [roundedPolygon([
+      [buckleLeft(50), 50], [buckleRight(50), 50], [buckleRight(76), 76], [buckleLeft(76), 76],
+    ])], { fillMode: "skiving" }),
     { id: "size", name: "Size guide", kind: "size-square", points: [P(92, 0), P(112, 20)], radius: 0, rotation: 0 },
     text("t-long", "LONG STRAP\n20/16 mm", 10, 140, { fontSize: 3 }),
     text("t-short", "BUCKLE STRAP\n20/16 mm", 40, 88, { fontSize: 3 }),
