@@ -6,26 +6,33 @@ Plain HTML and CSS, no build step and no backend.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The page |
-| `style.css` | Styles, following the editor's dark and light themes |
-| `downloads.js` | Points download buttons directly at the installer files of the newest GitHub release, so they download without visiting GitHub. Without it, buttons link to the releases page. |
-| `images/` | Icon and screenshots |
+| `public/index.html` | The page |
+| `public/style.css` | Styles, following the editor's dark and light themes |
+| `public/downloads.js` | Points download buttons directly at the installer files of the newest GitHub release, so they download without visiting GitHub. Without it, buttons link to the releases page. |
+| `public/images/` | Icon and screenshots |
 | `tools/screenshots/` | Example projects and the script that captures the screenshots |
-| `_headers` | Security and cache headers for Cloudflare Pages |
+| `public/_headers` | Security and cache headers, applied by Cloudflare |
+| `wrangler.jsonc` | Cloudflare Worker configuration: serves `public/` as static assets |
 
 ## Preview locally
 
-Open `index.html` directly, or serve the folder:
+Serve the `public/` folder (opening `index.html` directly can fail in sandboxed browsers such as Flatpak Firefox):
 
 ```bash
-podman run --rm -p 8080:80 -v "$PWD:/usr/share/nginx/html:ro,Z" docker.io/library/nginx:alpine
+python3 -m http.server 8080 --bind 127.0.0.1 --directory public
+```
+
+or with Podman:
+
+```bash
+podman run --rm -p 8080:80 -v "$PWD/public:/usr/share/nginx/html:ro,Z" docker.io/library/nginx:alpine
 ```
 
 Then visit <http://127.0.0.1:8080>.
 
 ## Deployment
 
-Cloudflare Pages deploys `main` straight from this repository: no build command, output directory `/`. Every push to `main` publishes, and pull requests get preview URLs.
+A Cloudflare Worker (`leather-pattern-website`, Workers Builds connected to this repository) deploys `main` with `npx wrangler deploy`: no build command, and only `public/` is uploaded. Every push to `main` publishes. The Worker name in the Cloudflare dashboard must match `name` in `wrangler.jsonc`.
 
 ## Updating
 

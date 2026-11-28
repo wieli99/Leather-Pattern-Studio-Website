@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "leather-pattern-website",
+  "compatibility_date": "2026-11-28",
+  "assets": { "directory": "./public" }
+}

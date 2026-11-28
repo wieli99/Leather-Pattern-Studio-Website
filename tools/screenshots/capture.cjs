@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 const projects = require("./projects.cjs");
 
 const url = process.argv[2] ?? "http://127.0.0.1:5174/";
-const out = path.join(__dirname, "../../images");
+const out = path.join(__dirname, "../../public/images");
 const only = process.env.ONLY?.split(",");
 
 async function open(page, doc, name, pan = 45) {
