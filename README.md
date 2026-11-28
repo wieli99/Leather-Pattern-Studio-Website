@@ -1,6 +1,6 @@
 # Leather Pattern Studio website
 
-The project website for [Leather Pattern Studio](https://github.com/wieli99/Leather-Pattern-Studio): a static page with features, screenshots and desktop downloads. The editor itself is served from <https://leather.wieli.at> and is developed in the main repository.
+The project website for [Leather Pattern Studio](https://github.com/wieli99/Leather-Pattern-Studio): a static page with features, screenshots and desktop downloads. The site is served at <https://leather-pattern.at>; the editor itself is served from <https://studio.leather-pattern.at> and is developed in the main repository.
 
 Plain HTML and CSS, no build step and no backend.
 
