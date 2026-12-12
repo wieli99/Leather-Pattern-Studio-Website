@@ -128,6 +128,10 @@ async function scanImage(page) {
       await page.screenshot({ path: `/tmp/failed-${name}.png` });
       throw error;
     }
+    // Clicking Fit scrolls the tool rail down to it; scroll back so the rail starts at Select.
+    await page.getByRole("button", { name: "Fit", exact: true }).evaluate((fit) => {
+      for (let node = fit.parentElement; node; node = node.parentElement) node.scrollTop = 0;
+    });
     await page.mouse.move(1270, 790);
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(out, `${name}.png`) });
