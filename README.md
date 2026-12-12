@@ -8,7 +8,7 @@ Plain HTML and CSS, no build step and no backend.
 | --- | --- |
 | `public/index.html` | The page |
 | `public/style.css` | Styles, following the editor's dark and light themes |
-| `public/downloads.js` | Points download buttons directly at the installer files of the newest GitHub release, so they download without visiting GitHub. Without it, buttons link to the releases page. |
+| `public/downloads.js` | Points download buttons directly at the installer files of the newest GitHub release, so they download without visiting GitHub, and fills in that release's version and the hero's "Updated … ago" line (publication date, with a link to the release notes). Without it, buttons link to the releases page and both release lines stay hidden. |
 | `public/images/` | Icon and screenshots |
 | `tools/screenshots/` | Example projects and the script that captures the screenshots |
 | `public/_headers` | Security and cache headers, applied by Cloudflare |

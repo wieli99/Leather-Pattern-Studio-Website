@@ -86,6 +86,28 @@ main > section {
   color: var(--muted);
 }
 .note { color: var(--muted); font-size: 0.95rem; }
+.updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.updated[hidden] { display: none; }
+.updated .version-number { white-space: nowrap; }
+/* A small "live" dot marks the line as release status rather than marketing copy. */
+.updated::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
 .screenshot, .feature img {
   display: block;
   border: 1px solid var(--border);
